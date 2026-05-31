@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DUYLOC X TWEAK</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#0d1324;
+    color:white;
+    padding:20px;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.title h1{
+    color:#00d9ff;
+}
+
+.panel{
+    max-width:500px;
+    margin:auto;
+}
+
+.card{
+    background:#10192f;
+    border:2px solid #00d9ff;
+    border-radius:20px;
+    padding:20px;
+    margin-bottom:15px;
+    box-shadow:0 0 15px #00d9ff;
+}
+
+.row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.name{
+    font-size:22px;
+    font-weight:bold;
+}
+
+.desc{
+    color:#00ff99;
+    margin-top:5px;
+}
+
+.switch{
+    position:relative;
+    width:65px;
+    height:35px;
+}
+
+.switch input{
+    display:none;
+}
+
+.slider{
+    position:absolute;
+    cursor:pointer;
+    inset:0;
+    background:#555;
+    border-radius:50px;
+    transition:.3s;
+}
+
+.slider:before{
+    content:"";
+    position:absolute;
+    width:27px;
+    height:27px;
+    left:4px;
+    top:4px;
+    background:white;
+    border-radius:50%;
+    transition:.3s;
+}
+
+input:checked + .slider{
+    background:#00d9ff;
+    box-shadow:0 0 15px #00d9ff;
+}
+
+input:checked + .slider:before{
+    transform:translateX(30px);
+}
+
+.toast{
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:#00d9ff;
+    color:black;
+    padding:12px 20px;
+    border-radius:10px;
+    font-weight:bold;
+    display:none;
+    z-index:9999;
+}
+</style>
+</head>
+
+<body>
+
+<div class="title">
+    <h2>GAME OPTIMIZER PANEL</h2>
+    <h1>DUY LOC X TWEAK</h1>
+</div>
+
+<div class="panel">
+
+<div class="card">
+<div class="row">
+<div>
+<div class="name">AIMLOCK</div>
+<div class="desc">✔ Khóa Tâm Bám Đầu</div>
+</div>
+<label class="switch">
+<input type="checkbox" onchange="showToast(this,'AIMLOCK')">
+<span class="slider"></span>
+</label>
+</div>
+</div>
+
+<div class="card">
+<div class="row">
+<div>
+<div class="name">SENSIVITY BOOSTER</div>
+<div class="desc">✔ Nhạy Màn</div>
+</div>
+<label class="switch">
+<input type="checkbox" onchange="showToast(this,'SENSIVITY BOOSTER')">
+<span class="slider"></span>
+</label>
+</div>
+</div>
+
+<div class="card">
+<div class="row">
+<div>
+<div class="name">SCREEN BOOSTER</div>
+<div class="desc">✔ Buff FPS</div>
+</div>
+<label class="switch">
+<input type="checkbox" onchange="showToast(this,'SCREEN BOOSTER')">
+<span class="slider"></span>
+</label>
+</div>
+</div>
+
+<div class="card">
+<div class="row">
+<div>
+<div class="name">ANCHOR AIM</div>
+<div class="desc">✔ Ghim Tâm</div>
+</div>
+<label class="switch">
+<input type="checkbox" onchange="showToast(this,'ANCHOR AIM')">
+<span class="slider"></span>
+</label>
+</div>
+</div>
+
+<div class="card">
+<div class="row">
+<div>
+<div class="name">FEATHER AIM</div>
+<div class="desc">✔ Nhẹ Tâm</div>
+</div>
+<label class="switch">
+<input type="checkbox" onchange="showToast(this,'FEATHER AIM')">
+<span class="slider"></span>
+</label>
+</div>
+</div>
+
+<div class="card">
+<div class="row">
+<div>
+<div class="name">HEADSHOT FIX</div>
+<div class="desc">✔ Fix Lố</div>
+</div>
+<label class="switch">
+<input type="checkbox" onchange="showToast(this,'HEADSHOT FIX')">
+<span class="slider"></span>
+</label>
+</div>
+</div>
+
+<div class="card">
+<div class="row">
+<div>
+<div class="name">SHAKE FIX</div>
+<div class="desc">✔ Fix Rung</div>
+</div>
+<label class="switch">
+<input type="checkbox" onchange="showToast(this,'SHAKE FIX')">
+<span class="slider"></span>
+</label>
+</div>
+</div>
+
+<div class="card">
+<div class="row">
+<div>
+<div class="name">DRIFT FIX</div>
+<div class="desc">✔ Fix Lạc Đạn</div>
+</div>
+<label class="switch">
+<input type="checkbox" onchange="showToast(this,'DRIFT FIX')">
+<span class="slider"></span>
+</label>
+</div>
+</div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function showToast(el,name){
+    let toast=document.getElementById("toast");
+
+    if(el.checked){
+        toast.innerHTML="✅ Đã bật " + name;
+    }else{
+        toast.innerHTML="❌ Đã tắt " + name;
+    }
+
+    toast.style.display="block";
+
+    setTimeout(()=>{
+        toast.style.display="none";
+    },2000);
+}
+</script>
+
+</body>
+</html>
